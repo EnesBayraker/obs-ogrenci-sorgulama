@@ -10,6 +10,7 @@ import unittest
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
 
@@ -39,5 +40,24 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         if hasattr(self, "browser"):
             self.browser.quit()
 
-    # TODO: S1 için ilk test metodunuzu ekleyiniz; sonra akışları genişletiniz.
-    # self.browser, self.wait ve self.base_url hazırlıkta tanımlanır.
+    def test_s1_initial_page_shows_form_and_guidance_without_result_card(self):
+        self.browser.get(f"{self.base_url}/")
+
+        heading = self.browser.find_element(By.TAG_NAME, "h1")
+        assert heading.text.strip() == "Öğrenci Sorgulama"
+
+        form = self.browser.find_element(By.TAG_NAME, "form")
+        assert (form.get_attribute("method") or "get").lower() == "get"
+
+        student_input = self.browser.find_element(By.ID, "student-no")
+        assert student_input.get_attribute("name") == "student_no"
+        assert student_input.get_attribute("type") == "text"
+        assert student_input.get_attribute("required") is None
+
+        search_button = self.browser.find_element(By.ID, "search-button")
+        assert search_button.is_displayed()
+
+        message = self.browser.find_element(By.ID, "search-message")
+        assert message.text.strip() == "Öğrenci numarası giriniz."
+
+        assert self.browser.find_elements(By.ID, "student-result") == []
