@@ -80,3 +80,15 @@ def test_s1_initial_page_shows_form_and_guidance_without_result_card(client):
     assert "search-button" in doc.elements_by_id
     assert doc.text_of("search-message") == "Öğrenci numarası giriniz."
     assert "student-result" not in doc.elements_by_id
+
+
+def test_s2_search_20260001_shows_ada_deniz_result_card(client):
+    response = client.get("/", {"student_no": "20260001"})
+
+    assert response.status_code == 200
+    doc = _parse_html(response)
+
+    assert doc.text_of("search-message") == "Öğrenci bulundu."
+    assert "student-result" in doc.elements_by_id
+    assert doc.text_of("result-student-no") == "20260001"
+    assert doc.text_of("result-full-name") == "Ada Deniz"

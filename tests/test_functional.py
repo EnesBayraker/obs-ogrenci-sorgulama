@@ -61,3 +61,31 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         assert message.text.strip() == "Öğrenci numarası giriniz."
 
         assert self.browser.find_elements(By.ID, "student-result") == []
+
+    def test_s2_user_searches_20260001_and_sees_ada_deniz(self):
+        # Kullanıcı ana sayfayı açar; yönlendirme mesajını görür, kart yoktur.
+        self.browser.get(f"{self.base_url}/")
+        message = self.browser.find_element(By.ID, "search-message")
+        assert message.text.strip() == "Öğrenci numarası giriniz."
+        assert self.browser.find_elements(By.ID, "student-result") == []
+
+        # Numarasını yazar ve arama düğmesine tıklar.
+        self.browser.find_element(By.ID, "student-no").send_keys("20260001")
+        self.browser.find_element(By.ID, "search-button").click()
+
+        # Sonuç kartı açılır; mesaj, numara ve ad doğru görünür.
+        self.wait.until(
+            lambda browser: browser.find_elements(By.ID, "student-result")
+        )
+        message = self.browser.find_element(By.ID, "search-message")
+        assert message.text.strip() == "Öğrenci bulundu."
+        result_card = self.browser.find_element(By.ID, "student-result")
+        assert result_card.is_displayed()
+        assert (
+            self.browser.find_element(By.ID, "result-student-no").text.strip()
+            == "20260001"
+        )
+        assert (
+            self.browser.find_element(By.ID, "result-full-name").text.strip()
+            == "Ada Deniz"
+        )
