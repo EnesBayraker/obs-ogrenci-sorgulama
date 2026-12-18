@@ -12,6 +12,7 @@ def find_student(students, student_no):
     Öğrenci numaralarının başındaki sıfırlar korunur.
     Kaynak liste, kayıtlar ve kayıt sırası değiştirilmez.
     """
-    if student_no == "20260001":
-        return dict(students[0])
+    for student in students:
+        if student["student_no"] == student_no:
+            return dict(student)
     return None
