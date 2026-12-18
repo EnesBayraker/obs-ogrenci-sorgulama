@@ -2,5 +2,8 @@ from django.shortcuts import render
 
 
 def search(request):
-    """Başlangıçta yalnızca yer tutucu sayfayı gösterir."""
-    return render(request, "students/search.html")
+    """Başlangıç ekranını arama formu ve yönlendirme mesajıyla gösterir."""
+    context = {
+        "message": "Öğrenci numarası giriniz.",
+    }
+    return render(request, "students/search.html", context)

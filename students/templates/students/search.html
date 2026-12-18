@@ -2,9 +2,81 @@
 <html lang="tr">
 <head>
     <meta charset="utf-8">
-    <title>Ödev 3</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Öğrenci Sorgulama</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #f4f6f9;
+            color: #1f2937;
+        }
+        main {
+            width: min(460px, calc(100% - 2rem));
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        }
+        h1 {
+            margin: 0 0 1.25rem;
+            font-size: 1.5rem;
+            color: #111827;
+        }
+        form {
+            display: flex;
+            gap: 0.5rem;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 0.625rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        button {
+            padding: 0.625rem 1.25rem;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1d4ed8;
+        }
+        #search-message {
+            margin: 1rem 0 0;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            background: #eff6ff;
+            color: #1e40af;
+        }
+    </style>
 </head>
 <body>
-    <h1>Başlangıç sayfası</h1>
+    <main>
+        <h1>Öğrenci Sorgulama</h1>
+        <form method="get" action="/">
+            <input
+                id="student-no"
+                name="student_no"
+                type="text"
+                placeholder="Örn. 20260001"
+                aria-label="Öğrenci numarası"
+            >
+            <button id="search-button" type="submit">Ara</button>
+        </form>
+        <p id="search-message">{{ message }}</p>
+    </main>
 </body>
 </html>
