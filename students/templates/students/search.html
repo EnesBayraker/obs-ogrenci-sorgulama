@@ -61,6 +61,26 @@
             background: #eff6ff;
             color: #1e40af;
         }
+        .result-card {
+            margin-top: 1rem;
+            padding: 1rem;
+            border: 1px solid #d1fae5;
+            border-radius: 8px;
+            background: #ecfdf5;
+        }
+        .result-card dl {
+            margin: 0;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 0.5rem 1rem;
+        }
+        .result-card dt {
+            font-weight: 600;
+            color: #065f46;
+        }
+        .result-card dd {
+            margin: 0;
+        }
     </style>
 </head>
 <body>
@@ -77,6 +97,16 @@
             <button id="search-button" type="submit">Ara</button>
         </form>
         <p id="search-message">{{ message }}</p>
+        {% if student %}
+        <section id="student-result" class="result-card">
+            <dl>
+                <dt>Öğrenci numarası</dt>
+                <dd id="result-student-no">{{ student.student_no }}</dd>
+                <dt>Ad soyad</dt>
+                <dd id="result-full-name">{{ student.full_name }}</dd>
+            </dl>
+        </section>
+        {% endif %}
     </main>
 </body>
 </html>
