@@ -115,3 +115,13 @@ def test_s4_search_99999999_shows_not_found_message_without_result_card(client):
 
     assert doc.text_of("search-message") == "Öğrenci bulunamadı."
     assert "student-result" not in doc.elements_by_id
+
+
+def test_s6_empty_search_shows_guidance_message_without_result_card(client):
+    response = client.get("/", {"student_no": ""})
+
+    assert response.status_code == 200
+    doc = _parse_html(response)
+
+    assert doc.text_of("search-message") == "Öğrenci numarası giriniz."
+    assert "student-result" not in doc.elements_by_id

@@ -29,3 +29,7 @@ def test_s5_find_student_preserves_leading_zero():
         "full_name": "Oğuz Eren",
     }
     assert find_student(STUDENTS, "2026004") is None
+
+
+def test_s6_find_student_returns_none_for_empty_string():
+    assert find_student(STUDENTS, "") is None
