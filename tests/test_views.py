@@ -105,3 +105,13 @@ def test_s3_search_20260002_shows_ege_kaya_not_first_student(client):
     assert doc.text_of("result-student-no") == "20260002"
     assert doc.text_of("result-full-name") == "Ege Kaya"
     assert "Ada Deniz" not in response.content.decode("utf-8")
+
+
+def test_s4_search_99999999_shows_not_found_message_without_result_card(client):
+    response = client.get("/", {"student_no": "99999999"})
+
+    assert response.status_code == 200
+    doc = _parse_html(response)
+
+    assert doc.text_of("search-message") == "Öğrenci bulunamadı."
+    assert "student-result" not in doc.elements_by_id

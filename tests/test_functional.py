@@ -89,3 +89,15 @@ class StudentSearchFunctionalTests(unittest.TestCase):
             self.browser.find_element(By.ID, "result-full-name").text.strip()
             == "Ada Deniz"
         )
+
+    def test_s4_user_searches_unknown_student_and_sees_not_found_message(self):
+        self.browser.get(f"{self.base_url}/")
+        self.browser.find_element(By.ID, "student-no").send_keys("99999999")
+        self.browser.find_element(By.ID, "search-button").click()
+
+        self.wait.until(
+            lambda browser: browser.find_element(By.ID, "search-message").text.strip()
+            == "Öğrenci bulunamadı."
+        )
+        assert self.browser.find_element(By.ID, "search-message").text.strip() == "Öğrenci bulunamadı."
+        assert len(self.browser.find_elements(By.ID, "student-result")) == 0

@@ -13,3 +13,7 @@ def test_s3_find_student_returns_ege_kaya_not_first_record_for_20260002():
     result = find_student(STUDENTS, "20260002")
 
     assert result == {"student_no": "20260002", "full_name": "Ege Kaya"}
+
+
+def test_s4_find_student_returns_none_for_unknown_student_no():
+    assert find_student(STUDENTS, "99999999") is None
