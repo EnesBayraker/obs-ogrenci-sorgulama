@@ -1,4 +1,6 @@
 """find_student için birim testleri (senaryo sırasıyla)."""
+import copy
+
 from student_data import STUDENTS
 from student_search import find_student
 
@@ -33,3 +35,28 @@ def test_s5_find_student_preserves_leading_zero():
 
 def test_s6_find_student_returns_none_for_empty_string():
     assert find_student(STUDENTS, "") is None
+
+
+def test_s8_searches_preserve_source_records_and_order():
+    original = copy.deepcopy(STUDENTS)
+
+    for student_no in ("20260001", "20260002", "02026004", "99999999", ""):
+        find_student(STUDENTS, student_no)
+
+    assert STUDENTS == original
+
+
+def test_s8_changing_result_does_not_change_source_record():
+    original = copy.deepcopy(STUDENTS)
+    result = find_student(STUDENTS, "20260001")
+
+    result["full_name"] = "Değişti"
+
+    assert STUDENTS == original
+
+
+def test_s8_repeated_search_returns_equal_results():
+    first = find_student(STUDENTS, "20260001")
+
+    for _ in range(3):
+        assert find_student(STUDENTS, "20260001") == first
