@@ -60,3 +60,18 @@ def test_s8_repeated_search_returns_equal_results():
 
     for _ in range(3):
         assert find_student(STUDENTS, "20260001") == first
+
+
+def test_e1_find_student_trims_surrounding_spaces():
+    assert find_student(STUDENTS, "  20260001  ") == {
+        "student_no": "20260001",
+        "full_name": "Ada Deniz",
+    }
+
+
+def test_e1_find_student_returns_none_for_only_spaces():
+    assert find_student(STUDENTS, "   ") is None
+
+
+def test_e1_find_student_rejects_internal_space():
+    assert find_student(STUDENTS, "2026 0001") is None

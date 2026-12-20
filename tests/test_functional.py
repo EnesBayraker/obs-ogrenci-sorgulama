@@ -140,3 +140,24 @@ class StudentSearchFunctionalTests(unittest.TestCase):
             == "Öğrenci bulunamadı."
         )
         assert len(self.browser.find_elements(By.ID, "student-result")) == 0
+
+    def test_e1_searches_with_surrounding_and_only_spaces(self):
+        self.browser.get(f"{self.base_url}/")
+
+        student_input = self.browser.find_element(By.ID, "student-no")
+        student_input.clear()
+        student_input.send_keys("  20260001  ")
+        self.browser.find_element(By.ID, "search-button").click()
+        self.wait.until(EC.staleness_of(student_input))
+        assert self.browser.find_element(By.ID, "search-message").text == "Öğrenci bulundu."
+        assert self.browser.find_element(By.ID, "student-result").is_displayed()
+        assert self.browser.find_element(By.ID, "result-student-no").text == "20260001"
+        assert self.browser.find_element(By.ID, "result-full-name").text == "Ada Deniz"
+
+        student_input = self.browser.find_element(By.ID, "student-no")
+        student_input.clear()
+        student_input.send_keys("   ")
+        self.browser.find_element(By.ID, "search-button").click()
+        self.wait.until(EC.staleness_of(student_input))
+        assert self.browser.find_element(By.ID, "search-message").text == "Öğrenci numarası giriniz."
+        assert len(self.browser.find_elements(By.ID, "student-result")) == 0
