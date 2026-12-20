@@ -11,6 +11,7 @@ import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
 
@@ -100,4 +101,42 @@ class StudentSearchFunctionalTests(unittest.TestCase):
             == "Öğrenci bulunamadı."
         )
         assert self.browser.find_element(By.ID, "search-message").text.strip() == "Öğrenci bulunamadı."
+        assert len(self.browser.find_elements(By.ID, "student-result")) == 0
+
+    def test_s7_sequential_searches_replace_and_remove_result(self):
+        self.browser.get(f"{self.base_url}/")
+
+        student_input = self.browser.find_element(By.ID, "student-no")
+        student_input.clear()
+        student_input.send_keys("20260001")
+        self.browser.find_element(By.ID, "search-button").click()
+        self.wait.until(EC.staleness_of(student_input))
+        self.wait.until(
+            lambda browser: browser.find_element(By.ID, "search-message").text
+            == "Öğrenci bulundu."
+        )
+        assert self.browser.find_element(By.ID, "result-student-no").text == "20260001"
+        assert self.browser.find_element(By.ID, "result-full-name").text == "Ada Deniz"
+
+        student_input = self.browser.find_element(By.ID, "student-no")
+        student_input.clear()
+        student_input.send_keys("20260002")
+        self.browser.find_element(By.ID, "search-button").click()
+        self.wait.until(EC.staleness_of(student_input))
+        self.wait.until(
+            lambda browser: browser.find_element(By.ID, "result-student-no").text
+            == "20260002"
+        )
+        assert self.browser.find_element(By.ID, "result-full-name").text == "Ege Kaya"
+        assert "Ada Deniz" not in self.browser.page_source
+
+        student_input = self.browser.find_element(By.ID, "student-no")
+        student_input.clear()
+        student_input.send_keys("99999999")
+        self.browser.find_element(By.ID, "search-button").click()
+        self.wait.until(EC.staleness_of(student_input))
+        self.wait.until(
+            lambda browser: browser.find_element(By.ID, "search-message").text
+            == "Öğrenci bulunamadı."
+        )
         assert len(self.browser.find_elements(By.ID, "student-result")) == 0
