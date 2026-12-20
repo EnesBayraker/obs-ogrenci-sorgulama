@@ -12,7 +12,7 @@ def search(request):
     }
 
     if "student_no" in request.GET:
-        student_no = request.GET["student_no"]
+        student_no = request.GET["student_no"].strip()
         if student_no == "":
             context["message"] = "Öğrenci numarası giriniz."
             context["student"] = None

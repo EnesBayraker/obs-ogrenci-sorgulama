@@ -125,3 +125,32 @@ def test_s6_empty_search_shows_guidance_message_without_result_card(client):
 
     assert doc.text_of("search-message") == "Öğrenci numarası giriniz."
     assert "student-result" not in doc.elements_by_id
+
+
+def test_e1_search_trims_surrounding_spaces(client):
+    response = client.get("/", {"student_no": "  20260001  "})
+
+    assert response.status_code == 200
+    doc = _parse_html(response)
+    assert doc.text_of("search-message") == "Öğrenci bulundu."
+    assert "student-result" in doc.elements_by_id
+    assert doc.text_of("result-student-no") == "20260001"
+    assert doc.text_of("result-full-name") == "Ada Deniz"
+
+
+def test_e1_search_only_spaces_shows_guidance_without_result_card(client):
+    response = client.get("/", {"student_no": "   "})
+
+    assert response.status_code == 200
+    doc = _parse_html(response)
+    assert doc.text_of("search-message") == "Öğrenci numarası giriniz."
+    assert "student-result" not in doc.elements_by_id
+
+
+def test_e1_search_internal_space_shows_not_found_without_result_card(client):
+    response = client.get("/", {"student_no": "2026 0001"})
+
+    assert response.status_code == 200
+    doc = _parse_html(response)
+    assert doc.text_of("search-message") == "Öğrenci bulunamadı."
+    assert "student-result" not in doc.elements_by_id

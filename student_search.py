@@ -12,7 +12,11 @@ def find_student(students, student_no):
     Öğrenci numaralarının başındaki sıfırlar korunur.
     Kaynak liste, kayıtlar ve kayıt sırası değiştirilmez.
     """
+    normalized = student_no.strip()
+    if not normalized:
+        return None
+
     for student in students:
-        if student["student_no"] == student_no:
+        if student["student_no"] == normalized:
             return dict(student)
     return None
