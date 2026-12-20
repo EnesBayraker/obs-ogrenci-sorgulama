@@ -11,11 +11,18 @@ def search(request):
         "student": None,
     }
 
-    student_no = request.GET.get("student_no")
-    if student_no:
-        student = find_student(STUDENTS, student_no)
-        if student is not None:
-            context["message"] = "Öğrenci bulundu."
-            context["student"] = student
+    if "student_no" in request.GET:
+        student_no = request.GET["student_no"]
+        if student_no == "":
+            context["message"] = "Öğrenci numarası giriniz."
+            context["student"] = None
+        else:
+            student = find_student(STUDENTS, student_no)
+            if student is not None:
+                context["message"] = "Öğrenci bulundu."
+                context["student"] = student
+            else:
+                context["message"] = "Öğrenci bulunamadı."
+                context["student"] = None
 
     return render(request, "students/search.html", context)
